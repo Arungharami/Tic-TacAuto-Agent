@@ -1,0 +1,5 @@
+{
+  "name": "BizAuto Agent",
+  "description": "Advanced Business Automation Agent for Lead Generation, Vendor Payments, and Outreach.",
+  "requestFramePermissions": ["geolocation"]
+}

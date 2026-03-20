@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "Business": {
+      "title": "Business",
+      "description": "A business lead found by the agent.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "location": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "outreachSent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "location"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "A vendor invoice for payment management.",
+      "type": "object",
+      "properties": {
+        "vendor": { "type": "string" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["paid", "overdue", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["vendor", "amount", "dueDate", "status"]
+    },
+    "AgentTask": {
+      "title": "Agent Task",
+      "description": "A task executed by the automation agent.",
+      "type": "object",
+      "properties": {
+        "goal": { "type": "string" },
+        "status": { "type": "string", "enum": ["in_progress", "completed", "error"] },
+        "plan": { "type": "array", "items": { "type": "string" } },
+        "results": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["goal", "status"]
+    }
+  },
+  "firestore": {
+    "/businesses": { "schema": "Business", "description": "Collection of business leads." },
+    "/invoices": { "schema": "Invoice", "description": "Collection of vendor invoices." },
+    "/tasks": { "schema": "AgentTask", "description": "History of agent tasks." }
+  }
+}
